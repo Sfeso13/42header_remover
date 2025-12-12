@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 
 HEADER_START = r"/\* \*{74} \*/"
 HEADER_END   = r"/\* \*{74} \*/"
@@ -17,7 +18,11 @@ def remove_header_from_file(path):
         with open(path, "w") as f:
             f.write(new_content)
 
-for root, _, files in os.walk("."):
+# Take directory from command-line argument, default "."
+root_dir = sys.argv[1] if len(sys.argv) > 1 else "."
+
+for root, _, files in os.walk(root_dir):
     for name in files:
         if name.endswith(".c") or name.endswith(".h"):
             remove_header_from_file(os.path.join(root, name))
+
